@@ -1,9 +1,6 @@
 import socket
 import termcolor
-
-def scan_ports_range(ipaddress, ports):
-    for port in range(1, ports):
-        scan_port(scan_port(ipaddress, port))
+from colorama import Fore, Back, Style, just_fix_windows_console
 
 def scan_port(ipaddress, port):
     try:
@@ -13,27 +10,37 @@ def scan_port(ipaddress, port):
         sock.close()
     except:
         print("[-] Port Closed : " + str(port))
-    get_inputs()
 
-def read_multiple_ips(targets, port):
-    print("\nScanning multiple ports...")
-    for ip_addr in targets.split(','):
-        scan_port(ip_addr, port)
 
 def read_multiple_ports(targets, ports):
     print("\nScanning multiple ports...")
     for port in ports.split(','):
         scan_port(targets, port)
 
+def read_multiple_ips(targets, port):
+    print("\nScanning multiple Ips...")
+    for ip_addr in targets.split(','):
+        scan_port(ip_addr, port)
+
+def scan_ports_range(ipaddress, ports):
+    print("\nScanning ports in 1 to ...")
+    for port in range(1, ports+1):
+        scan_port(ipaddress, port)
+
 def get_inputs():
     targets = input("\nEnter targer Ip addresses to scan : ")
-    ports = int(input("\nEnter ports to Scan: "))
+    ports = int(input("Enter ports to Scan: "))
+    isRange = input("Do you want to scan all ports from 1 to " + str(ports) +" [y/n] ? : ")
 
-    if ',' in targets:
-        read_multiple_ips(targets, ports)
-    elif ',' in ports:
-        read_multiple_ports(targets, ports)
+    if isRange == "y":
+        scan_ports_range(targets, ports)
     else:
-        scan_port(targets, ports)
+        if ',' in targets:
+            read_multiple_ips(targets, ports)
+        else:
+            scan_port(targets, ports)
+
+    get_inputs()
+
 
 get_inputs()
